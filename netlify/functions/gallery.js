@@ -3,10 +3,25 @@
 // POST : body.action === 'save'   -> 사진 추가/수정
 //        body.action === 'delete' -> 사진 삭제
 //
-// 주의: 이 함수는 비밀번호 검증을 하지 않습니다.
-// 실제 보호는 프론트엔드의 관리자 비밀번호 로그인(ADMIN_PASSWORD)에 의존합니다.
+// 관리자 전용 부분(POST)은 요청 헤더의 관리자 비밀번호를 서버에서 확인합니다(환경변수 ADMIN_PASSWORD).
 
 const { getStore } = require('@netlify/blobs');
+
+const crypto = require('crypto');
+
+// 관리자 인증: 요청 헤더 x-admin-password 가 넷리파이 환경변수 ADMIN_PASSWORD 와 같을 때만 통과.
+// 환경변수가 없으면 모든 요청을 거절합니다(안전하게 막는 쪽으로 동작).
+function isAdmin(event) {
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!expected) return false;
+  let given = (event.headers && event.headers['x-admin-password']) || '';
+  try { given = decodeURIComponent(given); } catch (e) { /* 그대로 사용 */ }
+  const a = Buffer.from(String(given));
+  const b = Buffer.from(String(expected));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+const UNAUTHORIZED = { statusCode: 401, body: JSON.stringify({ error: '관리자 인증이 필요합니다.' }) };
+
 
 function getGalleryStore() {
   return getStore({
@@ -36,6 +51,7 @@ exports.handler = async (event) => {
   }
 
   if (event.httpMethod === 'POST') {
+    if (!isAdmin(event)) return UNAUTHORIZED;
     try {
       const payload = JSON.parse(event.body || '{}');
 

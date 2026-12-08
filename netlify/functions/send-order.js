@@ -6,7 +6,8 @@
 // 필요한 환경변수 (Netlify 대시보드 > Site configuration > Environment variables):
 //   SOLAPI_API_KEY    - 솔라피 API Key
 //   SOLAPI_API_SECRET - 솔라피 API Secret
-//   SOLAPI_SENDER     - 발신번호(=사장님 번호), 하이픈 없이 숫자만. 예: 01099802835
+//   SOLAPI_SENDER     - 발신번호(솔라피에 등록된 번호), 하이픈 없이 숫자만. 예: 01099802835
+//   (사장님이 알림을 받을 번호는 관리자 화면 '사이트 정보'에서 바꿉니다. 미설정 시 SOLAPI_SENDER로 발송)
 
 const { SolapiMessageService } = require('solapi');
 const { getStore } = require('@netlify/blobs');
@@ -22,6 +23,26 @@ function getOrdersStore() {
     siteID: process.env.NETLIFY_SITE_ID || '420d83b5-e8a4-41aa-b2ea-39ec9de81169',
     token: process.env.NETLIFY_AUTH_TOKEN,
   });
+}
+
+// 사장님 주문 알림을 받을 번호 목록 (관리자 화면의 '사이트 정보'에서 설정, 비공개)
+// 설정이 없거나 읽기에 실패하면 솔라피 발신번호(SOLAPI_SENDER)로 보냅니다.
+async function getNotifyRecipients(sender) {
+  try {
+    const store = getStore({
+      name: 'site-settings',
+      siteID: process.env.NETLIFY_SITE_ID || '420d83b5-e8a4-41aa-b2ea-39ec9de81169',
+      token: process.env.NETLIFY_AUTH_TOKEN,
+    });
+    const info = await store.get('site-info', { type: 'json' });
+    const list = info && Array.isArray(info.notifyPhones)
+      ? info.notifyPhones.map(p => String(p).replace(/\D/g, '')).filter(Boolean)
+      : [];
+    return list.length ? list : [sender];
+  } catch (err) {
+    console.error('notify recipients read failed:', err);
+    return [sender];
+  }
 }
 
 exports.handler = async (event) => {
@@ -66,11 +87,16 @@ exports.handler = async (event) => {
     //    예) 김혜은님 주문: 노지상5×2, 한라상3×1 / 102,900원
     const shortSummary = itemsShort ? ` ${itemsShort}` : '';
     const totalSummary = totalText ? ` / ${totalText}` : '';
-    await messageService.send({
-      to: sender,
-      from: sender,
-      text: `${name}님 주문:${shortSummary}${totalSummary}`,
-    });
+    //    받는 번호가 잘못 입력돼 있어도 고객 주문이 막히지 않도록, 번호별로 따로 시도하고 실패는 로그만 남김
+    const sellerText = `${name}님 주문:${shortSummary}${totalSummary}`;
+    const recipients = await getNotifyRecipients(sender);
+    for (const to of recipients) {
+      try {
+        await messageService.send({ to, from: sender, text: sellerText });
+      } catch (sellerSmsErr) {
+        console.error('seller sms failed:', to, sellerSmsErr);
+      }
+    }
 
     // 3) 주문 데이터 저장 (Netlify Blobs) — 관리자 "주문확인" 화면에서 사용
     const orderId = `order_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;

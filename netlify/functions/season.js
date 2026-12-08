@@ -6,6 +6,22 @@
 
 const { getStore } = require('@netlify/blobs');
 
+const crypto = require('crypto');
+
+// 관리자 인증: 요청 헤더 x-admin-password 가 넷리파이 환경변수 ADMIN_PASSWORD 와 같을 때만 통과.
+// 환경변수가 없으면 모든 요청을 거절합니다(안전하게 막는 쪽으로 동작).
+function isAdmin(event) {
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!expected) return false;
+  let given = (event.headers && event.headers['x-admin-password']) || '';
+  try { given = decodeURIComponent(given); } catch (e) { /* 그대로 사용 */ }
+  const a = Buffer.from(String(given));
+  const b = Buffer.from(String(expected));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+const UNAUTHORIZED = { statusCode: 401, body: JSON.stringify({ error: '관리자 인증이 필요합니다.' }) };
+
+
 function getSettingsStore() {
   return getStore({
     name: 'site-settings',
@@ -47,6 +63,7 @@ exports.handler = async (event) => {
   }
 
   if (event.httpMethod === 'POST') {
+    if (!isAdmin(event)) return UNAUTHORIZED;
     try {
       const payload = JSON.parse(event.body || '{}');
       const current = await readStatus(store);
