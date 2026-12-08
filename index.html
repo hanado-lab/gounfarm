@@ -423,8 +423,8 @@
   .admin-preview{aspect-ratio:4/3;background:#f4efe3;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#777;}
   .admin-preview img{width:100%;height:100%;object-fit:cover;}
   .admin-note{font-size:12px;color:rgba(30,27,24,.55);line-height:1.55;margin-top:14px;}
-  .admin-tabs{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid rgba(30,27,24,.1);}
-  .admin-tab{flex:1;background:none;border:none;padding:11px 6px;font-size:13px;font-weight:800;color:rgba(30,27,24,.45);border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px;}
+  .admin-tabs{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:16px;border-bottom:1px solid rgba(30,27,24,.1);}
+  .admin-tab{flex:1 1 auto;white-space:nowrap;background:none;border:none;padding:11px 6px;font-size:13px;font-weight:800;color:rgba(30,27,24,.45);border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px;}
   .admin-tab.active{color:var(--ink);border-bottom-color:var(--ink);}
   .admin-tab-panel{margin-top:18px;}
   .season-status-box{margin-top:14px;padding:14px;border-radius:12px;background:var(--paper-2);font-size:13.5px;font-weight:800;text-align:center;color:var(--basalt);}
@@ -444,12 +444,12 @@
 
     <div class="header-info">
       <div class="info-row">
-        <span>문의: 010-9880-2835</span>
-        <button class="copy-btn" onclick="copyText('010-9880-2835', '전화번호가')">복사</button>
+        <span data-site="headerPhone">문의: 010-9880-2835</span>
+        <button class="copy-btn" onclick="copySitePhone()">복사</button>
       </div>
       <div class="info-row">
-        <span>계좌: 농협 977-02-064447 (예금주: 김상자)</span>
-        <button class="copy-btn" onclick="copyText('농협 977-02-064447', '계좌번호가')">복사</button>
+        <span data-site="headerAccount">계좌: 농협 977-02-064447 (예금주: 김상자)</span>
+        <button class="copy-btn" onclick="copySiteAccount()">복사</button>
       </div>
     </div>
 
@@ -554,8 +554,8 @@
 
       <div style="background:var(--paper-2); padding:12px; border-radius:8px; font-size:12px; margin-top:20px; text-align:left; line-height:1.5;">
         <b>[입금 계좌 안내]</b><br>
-        농협 <b>977-02-064447</b> (예금주: 김상자)<br>
-        <button class="copy-btn" style="margin-top:8px; padding:4px 8px; font-size:11.5px;" onclick="copyText('농협 977-02-064447', '계좌번호가')">계좌번호 복사하기</button>
+        <span id="cartAccountInfo">농협 <b>977-02-064447</b> (예금주: 김상자)</span><br>
+        <button class="copy-btn" style="margin-top:8px; padding:4px 8px; font-size:11.5px;" onclick="copySiteAccount()">계좌번호 복사하기</button>
       </div>
     </div>
   </div>
@@ -616,13 +616,13 @@
       <span>서귀포 효돈동 일반귤 · 황금향 · 레드향 · 한라봉</span>
       <span>오늘 오후 2시 이전 주문 시 당일 수확·발송</span>
       <span>고운귤밭 선과장 직송 · 중간유통 없음</span>
-      <span>문의 010-9880-2835 · 농협 977-02-064447 (예금주: 김상자)</span>
+      <span data-site="tickerContact">문의 010-9880-2835 · 농협 977-02-064447 (예금주: 김상자)</span>
     </div>
     <div class="ticker-group">
       <span>서귀포 효돈동 일반귤 · 황금향 · 레드향 · 한라봉</span>
       <span>오늘 오후 2시 이전 주문 시 당일 수확·발송</span>
       <span>고운귤밭 선과장 직송 · 중간유통 없음</span>
-      <span>문의 010-9880-2835 · 농협 977-02-064447 (예금주: 김상자)</span>
+      <span data-site="tickerContact">문의 010-9880-2835 · 농협 977-02-064447 (예금주: 김상자)</span>
     </div>
   </div>
 </div>
@@ -880,7 +880,7 @@
         <h3>📍 고운귤밭</h3>
         <div class="loc-row"><b>위치</b><span>제주특별자치도</span></div>
         <div class="loc-row"><b>주소</b><span>서귀포시 효돈동 573번지</span></div>
-        <div class="loc-row"><b>문의</b><span>010-9880-2835</span></div>
+        <div class="loc-row"><b>문의</b><span data-site="phone">010-9880-2835</span></div>
         <div class="loc-row"><b>방문</b><span>농장 방문 전 전화로 방문 가능 여부를 확인해 주세요.</span></div>
         <div class="loc-notice">※ 현재 지도는 브랜드 안내용 일러스트입니다. 실제 방문 안내에는 정확한 주소와 주변 랜드마크를 입력하는 것을 권장합니다.</div>
         </div>
@@ -899,13 +899,13 @@
       <div class="eyebrow">구매안내</div>
       <h2>구매 및 배송 안내</h2>
       <div class="order-info-list">
-        <div class="oi-row"><b>발송</b><span>오후 2시 이전 주문 시 당일 선과 · 익일 발송</span></div>
-        <div class="oi-row"><b>배송비</b><span>(무료)</span></div>
-        <div class="oi-row"><b>입금 계좌</b><span>농협 977-02-064447 (예금주: 김상자)</span></div>
-        <div class="oi-row"><b>문의 전화</b><span>010-9880-2835</span></div>
+        <div class="oi-row"><b>발송</b><span data-site="orderShipping">오후 2시 이전 주문 시 당일 선과 · 익일 발송</span></div>
+        <div class="oi-row"><b>배송비</b><span data-site="orderFee">(무료)</span></div>
+        <div class="oi-row"><b>입금 계좌</b><span data-site="accountLine">농협 977-02-064447 (예금주: 김상자)</span></div>
+        <div class="oi-row"><b>문의 전화</b><span data-site="phone">010-9880-2835</span></div>
       </div>
     </div>
-    <div>
+    <div id="faqList">
       <div class="faq-item open">
         <button class="faq-q"><span>당도가 표기와 다르면 어떻게 하나요?</span><span class="plus">＋</span></button>
         <div class="faq-a" style="max-height:120px;"><p>수령 후 사진과 함께 전화(010-9880-2835)로 알려주시면 확인 후 재발송 또는 안내해 드립니다.</p></div>
@@ -942,9 +942,9 @@
       <div>
         <h4>판매자 정보</h4>
         <ul>
-          <li><b>문의:</b> 010-9880-2835</li>
-          <li><b>계좌:</b> 농협 977-02-064447</li>
-          <li><b>예금주:</b> 김상자</li>
+          <li><b>문의:</b> <span data-site="phone">010-9880-2835</span></li>
+          <li><b>계좌:</b> <span data-site="footerAccount">농협 977-02-064447</span></li>
+          <li><b>예금주:</b> <span data-site="holder">김상자</span></li>
           <li><b>주소:</b> 제주특별자치도 서귀포시 효돈동 573번지</li>
         </ul>
       </div>
@@ -973,14 +973,15 @@
     }).open();
   }
 
-  // FAQ 아코디언
-  document.querySelectorAll('.faq-item').forEach(item=>{
-    item.querySelector('.faq-q').addEventListener('click', ()=>{
-      const answer = item.querySelector('.faq-a');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null;});
-      if(!isOpen){ item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight+'px'; }
-    });
+  // FAQ 아코디언 (관리자가 내용을 바꿔 다시 그려도 동작하도록 이벤트 위임 사용)
+  document.getElementById('faqList').addEventListener('click', e => {
+    const q = e.target.closest('.faq-q');
+    if(!q) return;
+    const item = q.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('#faqList .faq-item.open').forEach(o=>{o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null;});
+    if(!isOpen){ item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight+'px'; }
   });
 
   // 상품 가격 (기본값 — 서버에 저장된 값이 있으면 로드 후 덮어씀)
@@ -1319,7 +1320,7 @@
       alert('주문이 접수되었습니다!\n입력하신 연락처로 확인 문자가 발송됩니다.');
       resetCart();
     } catch (err) {
-      alert('주문 접수 중 문제가 발생했습니다. 전화(010-9880-2835)로 문의해 주세요.');
+      alert(`주문 접수 중 문제가 발생했습니다. 전화(${SITE_INFO.phone})로 문의해 주세요.`);
       console.error(err);
     } finally {
       btn.disabled = false;
@@ -1485,7 +1486,6 @@
     reviewSets.forEach((set, i) => set.classList.toggle('active', i === index));
     dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
   }
-  const ADMIN_PASSWORD='8911';
   let galleryItems=[];
   let editingGalleryId=null,pendingGalleryImage='';
   const esc=v=>String(v||'').replace(/[&<>\'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -1558,7 +1558,7 @@
       image: pendingGalleryImage || old?.image || ''
     };
     try{
-      const res = await fetch('/.netlify/functions/gallery', {
+      const res = await adminFetch('/.netlify/functions/gallery', {
         method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
       });
       if(!res.ok) throw new Error('저장 실패');
@@ -1573,7 +1573,7 @@
   async function deleteGalleryItem(id){
     if(!confirm('이 사진을 삭제할까요?')) return;
     try{
-      const res = await fetch('/.netlify/functions/gallery', {
+      const res = await adminFetch('/.netlify/functions/gallery', {
         method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'delete', id })
       });
       if(!res.ok) throw new Error('삭제 실패');
@@ -1684,7 +1684,7 @@
 
   async function updateProductSeason(key, value){
     try{
-      const res = await fetch('/.netlify/functions/season', {
+      const res = await adminFetch('/.netlify/functions/season', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ type:'product', key, seasonOut: value })
       });
@@ -1710,7 +1710,7 @@
     const btn = document.getElementById('seasonToggleBtn');
     btn.disabled = true;
     try{
-      const res = await fetch('/.netlify/functions/season', {
+      const res = await adminFetch('/.netlify/functions/season', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ type:'overall', seasonOut: target })
       });
@@ -1776,7 +1776,7 @@
 
   async function toggleSectionVisibility(key, visible){
     try{
-      const res = await fetch('/.netlify/functions/sections', {
+      const res = await adminFetch('/.netlify/functions/sections', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ key, visible })
       });
@@ -1898,7 +1898,7 @@
     btn.disabled = true;
     btn.textContent = '저장 중...';
     try{
-      const res = await fetch('/.netlify/functions/prices', {
+      const res = await adminFetch('/.netlify/functions/prices', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ prices: updated, options })
       });
@@ -1916,8 +1916,198 @@
     }
   }
 
+  // ===== 사이트 정보 (문의 전화·입금 계좌·구매안내) — 서버 저장, 모든 방문자 공통 =====
+  // 서버에 저장된 값이 없거나 서버에 연결되지 않을 때 쓰는 기본값 (화면의 기본 문구와 동일)
+  let SITE_INFO = {
+    phone: '010-9880-2835',
+    bank: '농협',
+    account: '977-02-064447',
+    holder: '김상자',
+    orderInfo: { shipping: '오후 2시 이전 주문 시 당일 선과 · 익일 발송', fee: '(무료)' },
+    faqs: [
+      { q: '당도가 표기와 다르면 어떻게 하나요?', a: '수령 후 사진과 함께 전화(010-9880-2835)로 알려주시면 확인 후 재발송 또는 안내해 드립니다.' },
+      { q: '가정용(못난이) 감귤은 뭐가 다른가요?', a: '맛은 선물용과 같지만 크기가 고르지 않거나 점이 있는 상품입니다. 알뜰하게 드시기 좋습니다.' }
+    ]
+  };
+
+  function copySitePhone(){ copyText(SITE_INFO.phone, '전화번호가'); }
+  function copySiteAccount(){ copyText(`${SITE_INFO.bank} ${SITE_INFO.account}`, '계좌번호가'); }
+
+  function renderFaq(){
+    const box = document.getElementById('faqList');
+    if(!box) return;
+    box.innerHTML = (SITE_INFO.faqs || []).map((f, idx) => `
+      <div class="faq-item${idx === 0 ? ' open' : ''}">
+        <button class="faq-q"><span>${esc(f.q)}</span><span class="plus">＋</span></button>
+        <div class="faq-a"${idx === 0 ? ' style="max-height:1000px;"' : ''}><p>${esc(f.a).replace(/\n/g, '<br>')}</p></div>
+      </div>
+    `).join('');
+  }
+
+  function applySiteInfo(){
+    const i = SITE_INFO;
+    const accountLine = `${i.bank} ${i.account} (예금주: ${i.holder})`;
+    const map = {
+      headerPhone: `문의: ${i.phone}`,
+      headerAccount: `계좌: ${accountLine}`,
+      tickerContact: `문의 ${i.phone} · ${accountLine}`,
+      phone: i.phone,
+      accountLine: accountLine,
+      footerAccount: `${i.bank} ${i.account}`,
+      holder: i.holder,
+      orderShipping: i.orderInfo.shipping,
+      orderFee: i.orderInfo.fee
+    };
+    document.querySelectorAll('[data-site]').forEach(el => {
+      const k = el.dataset.site;
+      if(k in map) el.textContent = map[k];
+    });
+    const cartAcc = document.getElementById('cartAccountInfo');
+    if(cartAcc) cartAcc.innerHTML = `${esc(i.bank)} <b>${esc(i.account)}</b> (예금주: ${esc(i.holder)})`;
+    renderFaq();
+  }
+
+  async function loadSiteInfoPublic(){
+    try{
+      const res = await fetch('/.netlify/functions/site-info');
+      const data = await res.json();
+      if(data && data.info){
+        SITE_INFO = { ...SITE_INFO, ...data.info };
+        applySiteInfo();
+      }
+    }catch(err){
+      console.error(err); // 서버에 연결되지 않으면 화면의 기본 문구를 그대로 사용
+    }
+  }
+  loadSiteInfoPublic();
+
+  // --- 관리자: 사이트 정보 편집 ---
+  let faqDraft = [];
+
+  function fmtPhoneDigits(d){
+    d = String(d || '').replace(/\D/g, '');
+    if(d.length === 11) return `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
+    if(d.length === 10) return `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`;
+    return d;
+  }
+
+  async function loadSiteInfoAdmin(){
+    try{
+      const res = await adminFetch('/.netlify/functions/site-info');
+      const data = await res.json();
+      // 관리자로 인정되면 비공개 정보(notifyPhones)가 함께 옴. 없으면 인증이 안 된 것
+      if(!data.info || !Array.isArray(data.notifyPhones)){
+        adminLogout('관리자 인증을 확인할 수 없습니다. 다시 로그인해 주세요.');
+        return;
+      }
+      SITE_INFO = { ...SITE_INFO, ...data.info };
+      renderSiteInfoEditor(data.notifyPhones);
+    }catch(err){
+      console.error(err);
+      alert('사이트 정보를 불러오지 못했습니다.');
+    }
+  }
+
+  function renderSiteInfoEditor(notifyPhones){
+    const i = SITE_INFO;
+    document.getElementById('infoPhone').value = i.phone;
+    document.getElementById('infoHolder').value = i.holder;
+    document.getElementById('infoBank').value = i.bank;
+    document.getElementById('infoAccount').value = i.account;
+    document.getElementById('infoShipping').value = i.orderInfo.shipping;
+    document.getElementById('infoFee').value = i.orderInfo.fee;
+    [1,2,3].forEach(n => {
+      document.getElementById('infoNotify' + n).value = fmtPhoneDigits((notifyPhones || [])[n-1] || '');
+    });
+    faqDraft = (i.faqs || []).map(f => ({ q: f.q, a: f.a }));
+    renderFaqEditor();
+  }
+
+  function renderFaqEditor(){
+    const box = document.getElementById('infoFaqList');
+    if(!faqDraft.length){
+      box.innerHTML = '<p class="admin-note" style="margin-top:0;">등록된 질문이 없습니다. 아래 버튼으로 추가해 주세요.</p>';
+      return;
+    }
+    box.innerHTML = faqDraft.map((f, idx) => `
+      <div class="admin-item" style="grid-template-columns:1fr; gap:8px;">
+        <input type="text" maxlength="100" placeholder="질문" value="${esc(f.q)}" oninput="setFaqField(${idx},'q',this.value)" style="width:100%;box-sizing:border-box;border:1px solid rgba(30,27,24,.15);border-radius:10px;padding:10px;font:inherit;">
+        <textarea rows="3" maxlength="1000" placeholder="답변" oninput="setFaqField(${idx},'a',this.value)" style="width:100%;box-sizing:border-box;border:1px solid rgba(30,27,24,.15);border-radius:10px;padding:10px;font:inherit;">${esc(f.a)}</textarea>
+        <div class="admin-actions"><button type="button" class="danger" onclick="removeFaqRow(${idx})">삭제</button></div>
+      </div>
+    `).join('');
+  }
+  function setFaqField(idx, field, value){ if(faqDraft[idx]) faqDraft[idx][field] = value; }
+  function addFaqRow(){
+    if(faqDraft.length >= 20){ alert('질문은 최대 20개까지 등록할 수 있습니다.'); return; }
+    faqDraft.push({ q:'', a:'' });
+    renderFaqEditor();
+  }
+  function removeFaqRow(idx){
+    faqDraft.splice(idx, 1);
+    renderFaqEditor();
+  }
+
+  async function saveSiteInfo(){
+    const val = id => document.getElementById(id).value.trim();
+    const btn = document.getElementById('infoSaveBtn');
+    const payload = {
+      info: {
+        phone: val('infoPhone'),
+        bank: val('infoBank'),
+        account: val('infoAccount'),
+        holder: val('infoHolder'),
+        orderInfo: { shipping: val('infoShipping'), fee: val('infoFee') },
+        faqs: faqDraft.filter(f => f.q.trim() && f.a.trim()).map(f => ({ q: f.q.trim(), a: f.a.trim() }))
+      },
+      notifyPhones: ['infoNotify1','infoNotify2','infoNotify3'].map(val).filter(Boolean)
+    };
+
+    btn.disabled = true;
+    btn.textContent = '저장 중...';
+    try{
+      const res = await adminFetch('/.netlify/functions/site-info', {
+        method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if(!res.ok){
+        alert(data.error || '저장에 실패했습니다.');
+        return;
+      }
+      SITE_INFO = { ...SITE_INFO, ...data.info };
+      applySiteInfo();
+      renderSiteInfoEditor(data.notifyPhones || []);
+      alert('저장되었습니다. 모든 방문자 화면에 반영됩니다.');
+    }catch(err){
+      alert('저장에 실패했습니다.');
+      console.error(err);
+    }finally{
+      btn.disabled = false;
+      btn.textContent = '저장하기';
+    }
+  }
+
   // ===== 통합 관리자 모드 =====
   let adminLoggedIn = false;
+  let adminAuthKey = ''; // 로그인한 비밀번호 (이 화면을 닫기 전까지 메모리에만 보관)
+
+  // 관리자 전용 서버 요청: 비밀번호를 헤더에 담아 보내고, 서버가 거절(401)하면 다시 로그인 화면으로
+  function adminFetch(url, options = {}){
+    const headers = { ...(options.headers || {}), 'x-admin-password': encodeURIComponent(adminAuthKey) };
+    return fetch(url, { ...options, headers }).then(res => {
+      if(res.status === 401) adminLogout('인증이 만료되었거나 비밀번호가 올바르지 않습니다. 다시 로그인해 주세요.');
+      return res;
+    });
+  }
+  function adminLogout(msg){
+    adminLoggedIn = false;
+    adminAuthKey = '';
+    document.getElementById('adminMainView').style.display = 'none';
+    document.getElementById('adminLoginView').style.display = 'block';
+    const m = document.getElementById('adminLoginMsg');
+    if(m){ m.textContent = msg || ''; m.style.display = msg ? 'block' : 'none'; }
+  }
+
   function openAdminModal(){
     document.getElementById('adminModal').classList.add('open');
     if(adminLoggedIn){
@@ -1931,12 +2121,27 @@
     document.getElementById('adminModal').classList.remove('open');
     document.getElementById('galleryEditor').style.display='none';
   }
-  function adminLogin(){
-    if(document.getElementById('adminPassword').value !== ADMIN_PASSWORD){
-      alert('관리자 비밀번호가 올바르지 않습니다.');
+  async function adminLogin(){
+    const input = document.getElementById('adminPassword');
+    const pw = input.value;
+    if(!pw){ alert('비밀번호를 입력해 주세요.'); return; }
+    try{
+      const res = await fetch('/.netlify/functions/admin-login', {
+        method:'POST', headers:{ 'x-admin-password': encodeURIComponent(pw) }
+      });
+      if(res.status === 401){ alert('관리자 비밀번호가 올바르지 않습니다.'); return; }
+      if(res.status === 503){ alert('서버에 관리자 비밀번호(ADMIN_PASSWORD)가 아직 설정되지 않았습니다.\n넷리파이 환경변수에 등록한 뒤 다시 배포해 주세요.'); return; }
+      if(!res.ok) throw new Error('로그인 실패');
+    }catch(err){
+      alert('로그인 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      console.error(err);
       return;
     }
+    adminAuthKey = pw;
     adminLoggedIn = true;
+    input.value = '';
+    const m = document.getElementById('adminLoginMsg');
+    if(m) m.style.display = 'none';
     document.getElementById('adminLoginView').style.display='none';
     document.getElementById('adminMainView').style.display='block';
     switchAdminTab('gallery');
@@ -1948,6 +2153,7 @@
     document.getElementById('adminTabSeason').style.display = tab === 'season' ? 'block' : 'none';
     document.getElementById('adminTabSections').style.display = tab === 'sections' ? 'block' : 'none';
     document.getElementById('adminTabPrices').style.display = tab === 'prices' ? 'block' : 'none';
+    document.getElementById('adminTabInfo').style.display = tab === 'info' ? 'block' : 'none';
     document.getElementById('galleryEditor').style.display = 'none';
 
     if(tab === 'gallery') renderAdminGallery();
@@ -1955,6 +2161,7 @@
     if(tab === 'season') loadSeasonStatusAdmin();
     if(tab === 'sections') loadSectionVisibilityAdmin();
     if(tab === 'prices') renderPriceEditor();
+    if(tab === 'info') loadSiteInfoAdmin();
   }
 
   // ===== 주문확인 (관리자 전용, 통합 모드 내 탭) =====
@@ -1963,7 +2170,7 @@
     const emptyEl = document.getElementById('orderAdminEmpty');
     listEl.innerHTML = '<p class="admin-note">불러오는 중...</p>';
     try{
-      const res = await fetch('/.netlify/functions/orders');
+      const res = await adminFetch('/.netlify/functions/orders');
       const data = await res.json();
       const orders = data.orders || [];
       if(orders.length === 0){
@@ -2013,7 +2220,7 @@
 
   async function updateOrderStatus(id, field, value){
     try{
-      const res = await fetch('/.netlify/functions/orders', {
+      const res = await adminFetch('/.netlify/functions/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, field, value })
@@ -2034,6 +2241,7 @@
 
     <div id="adminLoginView">
       <p>관리자 비밀번호를 입력해 주세요.</p>
+      <p id="adminLoginMsg" class="admin-note" style="display:none; color:#c0392b; font-weight:700;"></p>
       <div class="admin-login"><input type="password" id="adminPassword" placeholder="관리자 비밀번호"><button class="btn btn-dark" onclick="adminLogin()">로그인</button></div>
     </div>
 
@@ -2044,6 +2252,7 @@
         <button class="admin-tab" data-tab="season" onclick="switchAdminTab('season')">🌙 시즌 설정</button>
         <button class="admin-tab" data-tab="sections" onclick="switchAdminTab('sections')">🧩 섹션 관리</button>
         <button class="admin-tab" data-tab="prices" onclick="switchAdminTab('prices')">💰 가격 관리</button>
+        <button class="admin-tab" data-tab="info" onclick="switchAdminTab('info')">📝 사이트 정보</button>
       </div>
 
       <!-- 사진첩 관리 -->
@@ -2087,6 +2296,47 @@
         </p>
         <div id="priceEditorList" style="margin-top:16px;"></div>
         <button class="btn btn-primary" id="priceSaveBtn" style="width:100%; justify-content:center; margin-top:16px;" onclick="savePrices()">가격 저장하기</button>
+      </div>
+
+      <!-- 사이트 정보 -->
+      <div class="admin-tab-panel" id="adminTabInfo" style="display:none;">
+        <p style="font-size:13px; line-height:1.7; color:rgba(30,27,24,.7);">
+          고객에게 보이는 연락처·입금 계좌와 구매안내 문구, 주문 알림 문자를 받을 번호를 수정합니다. 저장하면 모든 방문자 화면에 즉시 반영됩니다.
+        </p>
+
+        <p class="admin-note" style="margin-top:18px; font-weight:800; color:var(--basalt);">📞 문의 · 입금 계좌 <span style="font-weight:500;">(상단, 장바구니, 구매안내, 푸터 등 모든 곳에 표시)</span></p>
+        <div class="admin-form" style="margin-top:8px;">
+          <div class="admin-form-row">
+            <div><label>문의 전화번호</label><input id="infoPhone" type="text" maxlength="30" placeholder="010-0000-0000"></div>
+            <div><label>예금주</label><input id="infoHolder" type="text" maxlength="20"></div>
+          </div>
+          <div class="admin-form-row">
+            <div><label>은행</label><input id="infoBank" type="text" maxlength="20" placeholder="예: 농협"></div>
+            <div><label>계좌번호</label><input id="infoAccount" type="text" maxlength="40" placeholder="예: 977-02-064447"></div>
+          </div>
+        </div>
+
+        <p class="admin-note" style="margin-top:22px; font-weight:800; color:var(--basalt);">🔔 주문 알림 문자 받을 번호 <span style="font-weight:500;">(고객에게는 보이지 않습니다)</span></p>
+        <div class="admin-form" style="margin-top:8px;">
+          <div><label>받을 번호 1</label><input id="infoNotify1" type="tel" maxlength="13" placeholder="010-0000-0000" oninput="formatPhoneInput(this)"></div>
+          <div class="admin-form-row">
+            <div><label>받을 번호 2 (선택)</label><input id="infoNotify2" type="tel" maxlength="13" placeholder="010-0000-0000" oninput="formatPhoneInput(this)"></div>
+            <div><label>받을 번호 3 (선택)</label><input id="infoNotify3" type="tel" maxlength="13" placeholder="010-0000-0000" oninput="formatPhoneInput(this)"></div>
+          </div>
+        </div>
+        <p class="admin-note">모두 비워두면 기본 번호(솔라피 발신번호)로 받습니다. 문자는 번호마다 각각 발송되어 비용이 번호 수만큼 나갑니다. 보내는 번호(발신번호)는 솔라피에 등록된 번호로 고정이며 여기서 바꿀 수 없습니다.</p>
+
+        <p class="admin-note" style="margin-top:22px; font-weight:800; color:var(--basalt);">📋 구매 및 배송 안내 <span style="font-weight:500;">(입금 계좌·문의 전화 줄은 위 정보가 자동으로 들어갑니다)</span></p>
+        <div class="admin-form" style="margin-top:8px;">
+          <div><label>발송 안내</label><input id="infoShipping" type="text" maxlength="120"></div>
+          <div><label>배송비 안내</label><input id="infoFee" type="text" maxlength="120"></div>
+        </div>
+
+        <p class="admin-note" style="margin-top:18px; margin-bottom:0; font-weight:700; color:var(--basalt);">자주 묻는 질문 (FAQ)</p>
+        <div id="infoFaqList" class="admin-list" style="margin-top:10px;"></div>
+        <button class="admin-add" type="button" onclick="addFaqRow()">＋ 질문 추가</button>
+
+        <button class="btn btn-primary" id="infoSaveBtn" style="width:100%; justify-content:center; margin-top:22px;" onclick="saveSiteInfo()">저장하기</button>
       </div>
     </div>
 
