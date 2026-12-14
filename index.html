@@ -209,6 +209,31 @@
   /* Products */
   .products{background:var(--paper);}
   .product-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  /* 품종 소개 */
+  .varieties{background:#fff;}
+  .variety-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .v-card{background:var(--paper); border:1px solid var(--cream-line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column;}
+  .v-photo{height:150px; display:flex; align-items:center; justify-content:center; background:#fff; padding:14px;}
+  .v-photo img{width:100%; height:100%; object-fit:contain;}
+  .v-body{padding:20px 20px 22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .v-tag{font-size:11.5px; font-weight:700; color:var(--ink); letter-spacing:.03em;}
+  .v-name{font-family:var(--font-display); font-size:22px; font-weight:800; letter-spacing:-.02em;}
+  .v-season{font-size:11.5px; font-weight:700; color:var(--sea); background:rgba(51,86,106,.08); border-radius:8px; padding:6px 10px; display:inline-flex; align-self:flex-start;}
+  .v-intro{font-size:13px; line-height:1.7; color:rgba(30,27,24,.68);}
+  .v-specs{display:none; margin-top:6px; padding-top:12px; border-top:1px dashed var(--cream-line);}
+  .v-spec-row{display:flex; justify-content:space-between; align-items:center; gap:14px; font-size:12.5px; line-height:1.5; padding:6px 0;}
+  .v-spec-row b{flex:none; color:rgba(30,27,24,.55); font-weight:700;}
+  .v-spec-row span{text-align:right;}
+  .variety-compare{margin-top:48px;}
+  .variety-compare h3{font-size:20px; font-weight:800; letter-spacing:-.02em; margin-bottom:8px;}
+  .variety-compare .v-note{font-size:12.5px; color:rgba(30,27,24,.6); line-height:1.7; margin-bottom:18px; max-width:70ch;}
+  .variety-table{width:100%; border-collapse:separate; border-spacing:0; background:var(--paper); border:1px solid var(--cream-line); border-radius:16px; overflow:hidden; font-size:13px;}
+  .variety-table th, .variety-table td{padding:13px 14px; text-align:center; border-bottom:1px solid var(--cream-line); vertical-align:middle; line-height:1.5;}
+  .variety-table thead th{background:var(--paper-2); font-weight:800;}
+  .variety-table tbody th{text-align:left; width:110px; font-weight:700; color:rgba(30,27,24,.6);}
+  .variety-table tr:last-child th, .variety-table tr:last-child td{border-bottom:none;}
+  .stars{color:var(--canola); letter-spacing:1px; white-space:nowrap; font-size:15px;}
+  .stars .off{color:rgba(30,27,24,.18);}
   .products-stage{position:relative;}
   .season-overlay{
     display:none; position:absolute; inset:0; z-index:20;
@@ -315,11 +340,30 @@
   .foot-desc{font-size:13px; line-height:1.75; max-width:32ch;}
   .foot-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:11.5px; flex-wrap:wrap; gap:10px;}
 
+  /* 좁은 PC 화면(981~1180px): 메뉴가 8개라 잘리지 않도록 헤더를 조금 압축 */
+  @media(min-width:981px) and (max-width:1180px){
+    header .wrap{gap:10px; padding-left:16px; padding-right:16px;}
+    nav ul{gap:8px; font-size:12px;}
+    .header-info{font-size:10.5px;}
+    .nav-btn{padding:6px 9px; font-size:11.5px; gap:4px;}
+    .logo{font-size:17px; gap:6px;}
+    .logo-emblem{width:32px; height:32px;}
+  }
+  @media(min-width:981px) and (max-width:1060px){
+    header .wrap{gap:8px; padding-left:12px; padding-right:12px;}
+    nav ul{gap:6px; font-size:11.5px;}
+    .header-info{font-size:10px;}
+    .nav-btn{padding:5px 7px; font-size:11px;}
+    .nav-right{gap:5px;}
+    .logo{font-size:16px;}
+  }
+
   @media(max-width:980px){
     header .wrap{height:auto; padding:12px 20px; flex-wrap:wrap; gap:10px;}
     .header-info{font-size:11px;}
     .hero{min-height:420px;}
     .product-grid{grid-template-columns:repeat(2,1fr);}
+    .variety-grid{grid-template-columns:repeat(2,1fr);}
     .review-set{grid-template-columns:1fr; position:relative;}
     .review-slider-wrap{min-height:auto;}
     .story .wrap, .order .wrap{grid-template-columns:1fr; gap:44px;}
@@ -352,10 +396,16 @@
     section.reviews,
     section.order{ min-height: auto; }
   }
+  @media(max-width:760px){
+    .variety-table{display:none;}
+    .v-specs{display:block;}
+    .variety-compare{margin-top:36px;}
+  }
   @media(max-width:560px){
   .wrap{padding:0 20px;}
   section{padding:72px 0;}
   .product-grid{grid-template-columns:1fr;}
+  .variety-grid{grid-template-columns:1fr;}
   .foot-grid{grid-template-columns:1fr 1fr; gap:24px 20px;}
   .foot-grid > div:nth-child(1),
   .foot-grid > div:nth-child(4){
@@ -456,6 +506,7 @@
     <nav>
       <ul>
         <li id="navlink-products"><a href="#products">주문하기</a></li>
+        <li id="navlink-varieties"><a href="#varieties">품종소개</a></li>
         <li id="navlink-season"><a href="#season">출하시기</a></li>
         <li id="navlink-story"><a href="#story">농장스토리</a></li>
         <li id="navlink-reviews"><a href="#reviews">후기</a></li>
@@ -714,6 +765,32 @@
     </div>
 
     <!-- 섹션 하단 듀얼 CTA (처음으로 + 주문하기) -->
+    <div class="section-footer-cta">
+      <a href="#top" class="btn btn-dark">↑ 처음으로</a>
+      <a href="#products" class="btn btn-primary">🛒 주문하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 품종 소개 섹션 -->
+<section class="varieties" id="varieties">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">품종 소개</div>
+        <h2>네 가지 귤, 이렇게 달라요</h2>
+      </div>
+      <p>만감류는 온주밀감을 개량하거나 다른 품종과 교배해 만든 감귤로, 일반 귤보다 크고 맛이 진하며 늦게 수확해요. 고운귤밭에서 키우는 네 가지 귤의 차이를 비교해 보세요.</p>
+    </div>
+
+    <div class="variety-grid" id="varietyGrid"></div>
+
+    <div class="variety-compare">
+      <h3>한눈에 비교하기</h3>
+      <p class="v-note">별점은 고운귤밭 수확물을 기준으로 네 품종끼리 견준 값이며, 해마다 조금씩 달라질 수 있어요. 당도는 당분의 양, 단맛은 먹을 때 느끼는 달콤함, 신맛은 새콤한 정도예요.</p>
+      <table class="variety-table" id="varietyTable"></table>
+    </div>
+
     <div class="section-footer-cta">
       <a href="#top" class="btn btn-dark">↑ 처음으로</a>
       <a href="#products" class="btn btn-primary">🛒 주문하기</a>
@@ -1725,9 +1802,9 @@
   loadSeasonStatusPublic();
 
   // ===== 섹션 관리 (서버 저장 — 모든 방문자 공통, 히어로 제외) =====
-  const SECTION_KEYS = ['products','season','story','reviews','gallery','location','order'];
-  const SECTION_LABELS = { products:'상품', season:'출하시기', story:'농장스토리', reviews:'후기', gallery:'사진첩', location:'찾아오는 길', order:'구매안내' };
-  let sectionVisibility = { products:true, season:true, story:true, reviews:true, gallery:true, location:true, order:true };
+  const SECTION_KEYS = ['products','varieties','season','story','reviews','gallery','location','order'];
+  const SECTION_LABELS = { products:'상품', varieties:'품종소개', season:'출하시기', story:'농장스토리', reviews:'후기', gallery:'사진첩', location:'찾아오는 길', order:'구매안내' };
+  let sectionVisibility = { products:true, varieties:true, season:true, story:true, reviews:true, gallery:true, location:true, order:true };
 
   async function fetchSectionVisibility(){
     try{
@@ -2087,6 +2164,145 @@
     }
   }
 
+  // ===== 품종 소개 (문구는 고정, 별점은 관리자가 수정 — 서버 저장) =====
+  const VARIETY_INFO = [
+    { key:'nogji', name:'일반귤', type:'온주밀감', img:'images/nogji.jpg',
+      season:'10월 중순 ~ 11월 말', shape:'우리가 흔히 아는 귤 모양', peel:'얇아서 손으로 쉽게 까져요',
+      intro:'겨울 귤 중 가장 먼저 만나는 극조생 일반귤이에요. 껍질이 얇고 새콤달콤한 맛이 살아 있어요. 당도는 조금 낮은 편이지만 싱싱하고 상큼한 맛이 매력이에요.',
+      fit:'상큼한 귤을 가장 먼저 맛보고 싶은 분' },
+    { key:'hwanggeum', name:'황금향', type:'만감류', img:'images/hwanggeum.jpg',
+      season:'11월 말 ~ 1월 말', shape:'껍질이 매끈해 오렌지를 닮은 모양', peel:'매끈해서 까는 데 조금 힘이 들 수 있어요',
+      intro:'껍질과 과육이 황금빛이라 황금향이라 불러요. 일본에서 육성한 만감류로, 과육이 부드럽고 단맛과 신맛의 균형이 좋아요.',
+      fit:'부드러운 과육과 균형 잡힌 맛을 좋아하는 분' },
+    { key:'redhyang', name:'레드향', type:'만감류', img:'images/redhyang.jpg',
+      season:'1월 말 ~ 2월 말', shape:'붉은빛 껍질의 납작한 모양', peel:'얇아서 까기 편해요',
+      intro:'붉은빛이 도는 껍질과 납작한 모양이 특징이에요. 당도가 높고 과육이 부드러우며, 껍질이 얇아 까기 편해요.',
+      fit:'달콤하고 부드러운 귤을 선물하고 싶은 분' },
+    { key:'hallabong', name:'한라봉', type:'만감류', img:'images/hallabong.jpg',
+      season:'1월 말 ~ 3월 까지', shape:'꼭지가 볼록 솟은 봉우리 모양', peel:'두껍지만 손으로 쉽게 까져요',
+      intro:'꼭지가 한라산 봉우리처럼 볼록 솟은 모양이 특징이에요. 일본에서 청견과 폰캉을 교배해 만든 품종으로, 1990년대에 제주에서 본격 재배되기 시작했어요. 과즙이 풍부하고 향이 진해요.',
+      fit:'진한 단맛과 풍부한 과즙, 향을 즐기고 싶은 분' }
+  ];
+  const RATING_ITEMS = [['brix','당도'], ['sweet','단맛'], ['sour','신맛']];
+  // 기본 별점 (서버에 저장된 값이 있으면 그 값을 사용)
+  let RATINGS = {
+    nogji:     { brix:3, sweet:3, sour:4 },
+    hwanggeum: { brix:4, sweet:4, sour:3 },
+    redhyang:  { brix:5, sweet:4, sour:2 },
+    hallabong: { brix:4, sweet:5, sour:2 }
+  };
+
+  function starsHtml(n){
+    n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
+    return `<span class="stars" role="img" aria-label="5점 만점 중 ${n}점">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></span>`;
+  }
+
+  function renderVarieties(){
+    const grid = document.getElementById('varietyGrid');
+    const table = document.getElementById('varietyTable');
+    if(!grid || !table) return;
+    const rate = (v, m) => starsHtml((RATINGS[v.key] || {})[m]);
+
+    grid.innerHTML = VARIETY_INFO.map(v => `
+      <article class="v-card">
+        <div class="v-photo"><img src="${v.img}" alt="${v.name}" loading="lazy"></div>
+        <div class="v-body">
+          <div class="v-tag">${v.type}</div>
+          <div class="v-name">${v.name}</div>
+          <div class="v-season">출하시기 ${v.season}</div>
+          <p class="v-intro">${v.intro}</p>
+          <div class="v-specs">
+            <div class="v-spec-row"><b>모양</b><span>${v.shape}</span></div>
+            <div class="v-spec-row"><b>껍질</b><span>${v.peel}</span></div>
+            ${RATING_ITEMS.map(([m, label]) => `<div class="v-spec-row"><b>${label}</b>${rate(v, m)}</div>`).join('')}
+            <div class="v-spec-row"><b>이런 분께</b><span>${v.fit}</span></div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    const rows = [
+      ['분류', v => v.type],
+      ['출하시기', v => v.season],
+      ['모양', v => v.shape],
+      ['껍질', v => v.peel],
+      ...RATING_ITEMS.map(([m, label]) => [label, v => rate(v, m)]),
+      ['이런 분께', v => v.fit]
+    ];
+    table.innerHTML =
+      `<thead><tr><th></th>${VARIETY_INFO.map(v => `<th>${v.name}</th>`).join('')}</tr></thead>` +
+      `<tbody>${rows.map(([label, fn]) => `<tr><th>${label}</th>${VARIETY_INFO.map(v => `<td>${fn(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  }
+  renderVarieties();
+
+  async function loadRatingsPublic(){
+    try{
+      const res = await fetch('/.netlify/functions/ratings');
+      const data = await res.json();
+      if(data && data.ratings){
+        RATINGS = { ...RATINGS, ...data.ratings };
+        renderVarieties();
+      }
+    }catch(err){
+      console.error(err); // 서버에 연결되지 않으면 기본 별점을 그대로 사용
+    }
+  }
+  loadRatingsPublic();
+
+  // --- 관리자: 별점 편집 ---
+  async function loadRatingsAdmin(){
+    await loadRatingsPublic();
+    renderRatingEditor();
+  }
+  function renderRatingEditor(){
+    const el = document.getElementById('ratingEditorList');
+    if(!el) return;
+    el.innerHTML = VARIETY_INFO.map(v => `
+      <div class="admin-item" style="grid-template-columns:1fr;">
+        <div>
+          <b>${v.name}</b>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px;">
+            ${RATING_ITEMS.map(([m, label]) => `
+              <div>
+                <label style="font-size:11px; color:#777; display:block; margin-bottom:4px;">${label}</label>
+                <select id="rate-${v.key}-${m}" style="width:100%; padding:8px 6px; border:1px solid var(--cream-line); border-radius:8px; font-size:12.5px;">
+                  ${[1,2,3,4,5].map(n => `<option value="${n}" ${((RATINGS[v.key] || {})[m]) === n ? 'selected' : ''}>${'★'.repeat(n)}${'☆'.repeat(5 - n)} ${n}점</option>`).join('')}
+                </select>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  async function saveRatings(){
+    const btn = document.getElementById('ratingSaveBtn');
+    const ratings = {};
+    VARIETY_INFO.forEach(v => {
+      ratings[v.key] = {};
+      RATING_ITEMS.forEach(([m]) => {
+        ratings[v.key][m] = parseInt(document.getElementById(`rate-${v.key}-${m}`).value, 10);
+      });
+    });
+    btn.disabled = true;
+    btn.textContent = '저장 중...';
+    try{
+      const res = await adminFetch('/.netlify/functions/ratings', {
+        method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ ratings })
+      });
+      const data = await res.json().catch(() => ({}));
+      if(!res.ok){ alert(data.error || '저장에 실패했습니다.'); return; }
+      RATINGS = { ...RATINGS, ...data.ratings };
+      renderVarieties();
+      alert('저장되었습니다. 모든 방문자 화면에 반영됩니다.');
+    }catch(err){
+      alert('저장에 실패했습니다.');
+      console.error(err);
+    }finally{
+      btn.disabled = false;
+      btn.textContent = '별점 저장하기';
+    }
+  }
+
   // ===== 통합 관리자 모드 =====
   let adminLoggedIn = false;
   let adminAuthKey = ''; // 로그인한 비밀번호 (이 화면을 닫기 전까지 메모리에만 보관)
@@ -2154,6 +2370,7 @@
     document.getElementById('adminTabSections').style.display = tab === 'sections' ? 'block' : 'none';
     document.getElementById('adminTabPrices').style.display = tab === 'prices' ? 'block' : 'none';
     document.getElementById('adminTabInfo').style.display = tab === 'info' ? 'block' : 'none';
+    document.getElementById('adminTabRatings').style.display = tab === 'ratings' ? 'block' : 'none';
     document.getElementById('galleryEditor').style.display = 'none';
 
     if(tab === 'gallery') renderAdminGallery();
@@ -2162,6 +2379,7 @@
     if(tab === 'sections') loadSectionVisibilityAdmin();
     if(tab === 'prices') renderPriceEditor();
     if(tab === 'info') loadSiteInfoAdmin();
+    if(tab === 'ratings') loadRatingsAdmin();
   }
 
   // ===== 주문확인 (관리자 전용, 통합 모드 내 탭) =====
@@ -2252,6 +2470,7 @@
         <button class="admin-tab" data-tab="season" onclick="switchAdminTab('season')">🌙 시즌 설정</button>
         <button class="admin-tab" data-tab="sections" onclick="switchAdminTab('sections')">🧩 섹션 관리</button>
         <button class="admin-tab" data-tab="prices" onclick="switchAdminTab('prices')">💰 가격 관리</button>
+        <button class="admin-tab" data-tab="ratings" onclick="switchAdminTab('ratings')">⭐ 별점 관리</button>
         <button class="admin-tab" data-tab="info" onclick="switchAdminTab('info')">📝 사이트 정보</button>
       </div>
 
@@ -2296,6 +2515,15 @@
         </p>
         <div id="priceEditorList" style="margin-top:16px;"></div>
         <button class="btn btn-primary" id="priceSaveBtn" style="width:100%; justify-content:center; margin-top:16px;" onclick="savePrices()">가격 저장하기</button>
+      </div>
+
+      <!-- 별점 관리 -->
+      <div class="admin-tab-panel" id="adminTabRatings" style="display:none;">
+        <p style="font-size:13px; line-height:1.7; color:rgba(30,27,24,.7);">
+          '품종소개' 섹션에 표시되는 당도·단맛·신맛 별점(1~5점)을 정합니다. 저장하면 모든 방문자 화면에 바로 반영돼요. 직접 드셔보신 느낌에 맞게 수정해 주세요.
+        </p>
+        <div id="ratingEditorList" style="margin-top:16px;"></div>
+        <button class="btn btn-primary" id="ratingSaveBtn" style="width:100%; justify-content:center; margin-top:16px;" onclick="saveRatings()">별점 저장하기</button>
       </div>
 
       <!-- 사이트 정보 -->
