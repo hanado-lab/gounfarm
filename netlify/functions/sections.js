@@ -32,7 +32,7 @@ function getSettingsStore() {
 }
 
 const SECTIONS_KEY = 'section-visibility';
-const SECTION_KEYS = ['products', 'season', 'story', 'reviews', 'gallery', 'location', 'order'];
+const SECTION_KEYS = ['products', 'varieties', 'season', 'story', 'reviews', 'gallery', 'location', 'order'];
 
 function defaultVisibility() {
   const v = {};
